@@ -388,9 +388,19 @@ function App() {
               <span className="text-slate-800">|</span>
               <a href="#" className="hover:text-white transition-colors">Terms of Use</a>
             </div>
-            <p className="text-center md:text-right">
-              © TNS Systems Ltd. {new Date().getFullYear()}
-            </p>
+            <div className="flex flex-col items-center md:items-end gap-1">
+              <p className="text-center md:text-right">
+                © TNS Systems Ltd. {new Date().getFullYear()}
+              </p>
+              <p className="text-[9px] text-slate-600 flex items-center gap-1 tracking-wide">
+                Designed &amp; Developed with
+                <span className="text-yellow-500/70 text-[10px]">♥</span>
+                by
+                <span className="text-slate-500 font-semibold hover:text-yellow-500 transition-colors duration-300 cursor-default">
+                  Adarsh Sharma
+                </span>
+              </p>
+            </div>
           </div>
         </div>
       </footer>
