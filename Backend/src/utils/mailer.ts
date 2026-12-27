@@ -1,4 +1,5 @@
 import logger from './logger';
+import { transporter, isSmtpConfigured } from '../config/mail';
 
 export interface QueryMailPayload {
   type?: 'enquiry' | 'service' | 'feedback';
@@ -32,8 +33,9 @@ export interface QueryMailPayload {
 }
 
 export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean> {
-  const mailTo = process.env.CLIENT_NOTIFICATION_EMAIL || 'owner@yourdomain.com';
-  const mailFrom = process.env.MAIL_FROM_ADDRESS || 'leads@yourdomain.com';
+  const fallbackEmail = (process.env.SMTP_USER || '').trim() || 'mail@tilkarandsons.com';
+  const mailTo = (process.env.CLIENT_NOTIFICATION_EMAIL || fallbackEmail).trim();
+  const mailFrom = (process.env.MAIL_FROM_ADDRESS || `TNS Solar Energy <${fallbackEmail}>`).trim();
 
   const formType = payload.type || (payload.message?.includes('[FEEDBACK SUBMISSION]') ? 'feedback' : payload.message?.includes('[TICKET SUBMITTED') ? 'service' : 'enquiry');
 
@@ -66,56 +68,52 @@ export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean
     return `${fullStar.repeat(rating)}${emptyStar.repeat(5 - rating)} (${rating}/5 Stars)`;
   };
 
-  // Helper to format interactive file attachments in HTML
+  // Helper to format attachment status in HTML (real files are attached to the email)
   const formatAttachmentCell = (fileName?: string, fileDataUrl?: string) => {
     if (!fileName) return '<span style="color:#94a3b8;font-style:italic;">Not Uploaded</span>';
-    
+
     if (fileDataUrl && fileDataUrl.startsWith('data:image/')) {
-      return `
-        <div style="margin-top: 6px;">
-          <div style="font-weight: 600; color: #0f172a; font-size: 12px; margin-bottom: 6px;">✓ ${fileName}</div>
-          <a href="${fileDataUrl}" target="_blank" download="${fileName}" style="display: inline-block;">
-            <img src="${fileDataUrl}" alt="${fileName}" style="max-width: 320px; max-height: 240px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 10px rgba(0,0,0,0.08); display: block;" />
-          </a>
-          <div style="margin-top: 8px;">
-            <a href="${fileDataUrl}" target="_blank" download="${fileName}" style="display: inline-block; padding: 6px 14px; background-color: #0f172a; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 11px; font-weight: bold; border-bottom: 2px solid #eab308;">
-              View / Open Image (${fileName})
-            </a>
-          </div>
-        </div>
-      `;
+      return `<span style="font-weight: 600; color: #0f172a; font-size: 12px;">&#10003; ${fileName} (Image attached to this email)</span>`;
     }
 
     if (fileDataUrl && fileDataUrl.startsWith('data:application/pdf')) {
-      return `
-        <div style="margin-top: 6px;">
-          <div style="font-weight: 600; color: #0f172a; font-size: 12px; margin-bottom: 6px;">📄 ${fileName} (PDF Document)</div>
-          <a href="${fileDataUrl}" target="_blank" download="${fileName}" style="display: inline-block; padding: 6px 14px; background-color: #0f172a; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 11px; font-weight: bold; border-bottom: 2px solid #eab308;">
-            View / Open PDF (${fileName})
-          </a>
-        </div>
-      `;
+      return `<span style="font-weight: 600; color: #0f172a; font-size: 12px;">&#128196; ${fileName} (PDF attached to this email)</span>`;
     }
 
     return `<span>${fileName}</span>`;
   };
 
-  // Construct email attachment objects for Resend API
-  const attachments: Array<{ filename: string; content: string }> = [];
+  // Construct email attachment objects for Nodemailer (SMTP)
+  const buildAttachment = (fileName: string, dataUrl?: string) => {
+    if (!dataUrl || !dataUrl.includes('base64,')) return null;
+    const [meta, content] = dataUrl.split('base64,');
+    const contentTypeMatch = meta.match(/^data:([^;]+);/);
+    return {
+      filename: fileName,
+      content,
+      encoding: 'base64' as const,
+      ...(contentTypeMatch ? { contentType: contentTypeMatch[1] } : {}),
+    };
+  };
 
-  if (payload.invoiceFileDataUrl && payload.invoiceFileDataUrl.includes('base64,')) {
-    attachments.push({
-      filename: payload.invoiceFileName || 'Invoice_Attachment.jpg',
-      content: payload.invoiceFileDataUrl.split('base64,')[1],
-    });
-  }
+  const attachments: Array<{
+    filename: string;
+    content: string;
+    encoding: 'base64';
+    contentType?: string;
+  }> = [];
 
-  if (payload.serialFileDataUrl && payload.serialFileDataUrl.includes('base64,')) {
-    attachments.push({
-      filename: payload.serialFileName || 'Serial_Plate_Attachment.jpg',
-      content: payload.serialFileDataUrl.split('base64,')[1],
-    });
-  }
+  const invoiceAttachment = buildAttachment(
+    payload.invoiceFileName || 'Invoice_Attachment.jpg',
+    payload.invoiceFileDataUrl
+  );
+  if (invoiceAttachment) attachments.push(invoiceAttachment);
+
+  const serialAttachment = buildAttachment(
+    payload.serialFileName || 'Serial_Plate_Attachment.jpg',
+    payload.serialFileDataUrl
+  );
+  if (serialAttachment) attachments.push(serialAttachment);
 
   if (formType === 'feedback') {
     // -------------------------------------------------------------
@@ -194,7 +192,7 @@ export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean
               </p>
             </div>
             <div class="footer">
-              TNS Solar Energy Ltd &bull; Vaishali Nagar, Jaipur, Rajasthan 302021
+              TNS Solar Energy Ltd &bull; 115, Radha Rani Vihar, Keshyawala, Near Muhana Mandi Rd, Mansarovar, Jaipur, Rajasthan 302029
             </div>
           </div>
         </body>
@@ -363,7 +361,7 @@ export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean
               </p>
             </div>
             <div class="footer">
-              TNS Solar Energy Ltd &bull; Vaishali Nagar, Jaipur, Rajasthan 302021
+              TNS Solar Energy Ltd &bull; 115, Radha Rani Vihar, Keshyawala, Near Muhana Mandi Rd, Mansarovar, Jaipur, Rajasthan 302029
             </div>
           </div>
         </body>
@@ -372,8 +370,7 @@ export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean
   }
 
   try {
-    const hasSmtpConfig = process.env.SMTP_USER && process.env.SMTP_PASS && process.env.SMTP_PASS !== 're_your_api_secret_key';
-    if (!hasSmtpConfig) {
+    if (!isSmtpConfigured()) {
       logger.info('SMTP credentials are not configured or placeholder. Logging email instead:');
       logger.info(`TO (Admin): ${mailTo}`);
       logger.info(`FROM: ${mailFrom}`);
@@ -387,56 +384,36 @@ export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean
       return true;
     }
 
-    // 1. Send Admin Notification Email via Resend HTTP API
-    const adminResponse = await globalThis.fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.SMTP_PASS}`,
-      },
-      body: JSON.stringify({
-        from: mailFrom,
-        to: mailTo,
-        ...(payload.email && { replyTo: payload.email }),
-        subject: subjectAdmin,
-        html: adminHtmlContent,
-        ...(attachments.length > 0 && { attachments }),
-      }),
+    // 1. Send Admin Notification Email via SMTP (Nodemailer)
+    await transporter.sendMail({
+      from: mailFrom,
+      to: mailTo,
+      ...(payload.email && { replyTo: payload.email }),
+      subject: subjectAdmin,
+      html: adminHtmlContent,
+      ...(attachments.length > 0 && { attachments }),
     });
-
-    if (!adminResponse.ok) {
-      const errorText = await adminResponse.text();
-      throw new Error(`Resend API (Admin Notification) failed: ${errorText}`);
-    }
     logger.info(`Notification email successfully sent to client: ${mailTo}`);
 
     // 2. Send Automated Confirmation Email to Customer (if email is provided)
     if (payload.email) {
-      const customerResponse = await globalThis.fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.SMTP_PASS}`,
-        },
-        body: JSON.stringify({
+      try {
+        await transporter.sendMail({
           from: mailFrom,
           to: payload.email,
+          replyTo: mailTo,
           subject: subjectCustomer,
           html: customerHtmlContent,
-        }),
-      });
-
-      if (!customerResponse.ok) {
-        const errorText = await customerResponse.text();
-        logger.error(`Resend API (Customer Confirmation) failed: ${errorText}`);
-      } else {
+        });
         logger.info(`Confirmation email successfully sent to customer: ${payload.email}`);
+      } catch (customerErr: any) {
+        logger.error(`SMTP (Customer Confirmation) failed: ${customerErr.message}`);
       }
     }
 
     return true;
   } catch (err: any) {
-    logger.error('Error sending query email via Resend API', { error: err.message });
+    logger.error('Error sending query email via SMTP', { error: err.message });
     return false;
   }
 }
