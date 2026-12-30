@@ -255,6 +255,100 @@ body {
   color: #ffffff !important;
 }
 
+/* Hero Instant Consultation Form Card (always crisp white card with dark text in both Dark & Light mode) */
+.hero-lead-card {
+  background-color: #ffffff !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+.hero-lead-card h2,
+.hero-lead-card h3,
+.light .hero-section .hero-lead-card h2,
+.light .hero-section .hero-lead-card h3 {
+  color: #0f172a !important;
+}
+
+.hero-lead-card p,
+.hero-lead-card label,
+.hero-lead-card span,
+.light .hero-section .hero-lead-card p,
+.light .hero-section .hero-lead-card label,
+.light .hero-section .hero-lead-card span {
+  color: #475569 !important;
+}
+
+.hero-lead-card strong,
+.light .hero-section .hero-lead-card strong {
+  color: #0f172a !important;
+}
+
+.hero-lead-input,
+.light .hero-section .hero-lead-input {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.hero-lead-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.hero-bill-pill,
+.light .hero-section .hero-bill-pill {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+.hero-bill-pill:hover,
+.light .hero-section .hero-bill-pill:hover {
+  background-color: #fef9c3 !important;
+  border-color: #eab308 !important;
+  color: #0f172a !important;
+}
+
+.hero-bill-pill-active,
+.light .hero-section .hero-bill-pill-active {
+  background-color: #fef9c3 !important;
+  border-color: #eab308 !important;
+  color: #0f172a !important;
+  box-shadow: 0 0 0 1px #eab308 !important;
+}
+
+.hero-lead-submit,
+.light .hero-section .hero-lead-submit {
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%) !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.hero-lead-submit span,
+.light .hero-section .hero-lead-submit span {
+  color: #ffffff !important;
+}
+
+.hero-lead-submit:hover,
+.light .hero-section .hero-lead-submit:hover {
+  background: linear-gradient(90deg, #eab308 0%, #f59e0b 100%) !important;
+  border-color: #eab308 !important;
+  color: #0f172a !important;
+}
+
+.hero-lead-submit:hover span,
+.light .hero-section .hero-lead-submit:hover span {
+  color: #0f172a !important;
+}
+
+/* Also ensure trust badges keep dark translucent background & bg-clip-text stays transparent in light hero */
+.light .hero-section .hero-trust-badge {
+  background-color: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.light .hero-section h1 span.bg-clip-text {
+  color: transparent !important;
+}
+
 /* Footer light overrides */
 .light footer {
   border-color: #e2e8f0 !important;

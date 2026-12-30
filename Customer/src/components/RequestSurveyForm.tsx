@@ -161,7 +161,7 @@ export function RequestSurveyForm() {
           phone: enquiryForm.phone,
           address: 'N/A - General Enquiry',
           city: enquiryForm.city || 'Jaipur',
-          solarCapacityInterested: enquiryForm.category === 'residential' ? '3 kW - 5 kW System' : '10+ kW Commercial / Industrial Setup',
+          solarCapacityInterested: enquiryForm.category === 'residential' ? '3 kW - 5 kW System' : '8 kW - 10+ kW High-Capacity Home Setup',
           message: enquiryForm.message,
         };
       } 
@@ -427,9 +427,9 @@ export function RequestSurveyForm() {
               <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Category Interested</label>
               <select name="category" value={enquiryForm.category} onChange={handleEnquiryChange} className="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl focus:ring-1 focus:ring-yellow-500 focus:border-yellow-500 outline-none text-white text-xs cursor-pointer">
                 <option value="residential">Residential Solar Roofs</option>
-                <option value="commercial">Commercial Rooftops</option>
-                <option value="industrial">Industrial Power Plants</option>
-                <option value="utility">Utility Scale Projects</option>
+                <option value="large_home">Large Home / Villa Solar</option>
+                <option value="farmhouse">Farmhouse Solar Setup</option>
+                <option value="housing_society">Housing Society / Shared Roof</option>
               </select>
             </div>
           </div>
@@ -463,9 +463,8 @@ export function RequestSurveyForm() {
                 <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Type of Customer</label>
                 <select name="customerType" value={ticketForm.customerType} onChange={handleTicketChange} className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-white text-xs outline-none focus:border-yellow-500 cursor-pointer">
                   <option value="Residential">Residential</option>
-                  <option value="Commercial">Commercial</option>
-                  <option value="Industrial">Industrial</option>
-                  <option value="Institutional">Institutional</option>
+                  <option value="Villa / Farmhouse">Villa / Farmhouse</option>
+                  <option value="Housing Society">Housing Society</option>
                 </select>
               </div>
               <div>

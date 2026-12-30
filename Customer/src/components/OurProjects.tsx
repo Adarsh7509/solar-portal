@@ -7,7 +7,7 @@ export interface ProjectItem {
   id: string;
   name: string;
   client: string;
-  category: 'commercial' | 'residential';
+  category: 'residential';
   capacity: string;
   image: string;
   location: string;
@@ -18,24 +18,24 @@ export interface ProjectItem {
 export const ALL_PROJECTS: ProjectItem[] = [
   {
     id: 'proj-1',
-    name: 'Nihal Chand Commercial Solar Plant',
+    name: 'Nihal Chand Rooftop Solar Plant',
     client: 'Nihal Chand',
-    category: 'commercial',
+    category: 'residential',
     capacity: '25 kW',
     image: '/projects/project_03_nihal_chand_plant_photo.jpg',
     location: 'Jaipur, Rajasthan',
-    description: 'Commercial rooftop net-metered solar plant with high-efficiency mono PERC half-cut solar panels and galvanized structure.',
+    description: 'High-capacity residential rooftop net-metered solar plant with mono PERC half-cut solar panels and galvanized structure.',
     isFeatured: true
   },
   {
     id: 'proj-2',
-    name: 'Sarbai High-Capacity Commercial Array',
-    client: 'Sarbai Industrial',
-    category: 'commercial',
+    name: 'Sarbai High-Capacity Solar Array',
+    client: 'Sarbai Residence',
+    category: 'residential',
     capacity: '50 kW',
     image: '/projects/project_26_sarbai_plant_photo.jpg',
     location: 'Jaipur, Rajasthan',
-    description: 'Large commercial rooftop solar installation with high-wind resistance mounting system for business energy cost reduction.',
+    description: 'Large residential rooftop solar installation with high-wind resistance mounting system for household energy cost reduction.',
     isFeatured: true
   },
   {
@@ -51,13 +51,13 @@ export const ALL_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-4',
-    name: 'Commercial Solar Facility - Plant 04',
-    client: 'Commercial Enterprise',
-    category: 'commercial',
+    name: 'Residential Solar Plant 04',
+    client: 'TNS Homeowner',
+    category: 'residential',
     capacity: '30 kW',
     image: '/projects/project_04_p0lant_photo.jpg',
     location: 'Rajasthan',
-    description: 'Heavy duty commercial rooftop setup optimized for daytime industrial power demand and net-metering credits.',
+    description: 'High-capacity residential rooftop setup optimized for household power demand and net-metering credits.',
     isFeatured: true
   },
   {
@@ -73,13 +73,13 @@ export const ALL_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-6',
-    name: 'Gopal Lal Mahawar Commercial Solar',
+    name: 'Gopal Lal Mahawar Rooftop Solar',
     client: 'Gopal Lal Mahawar',
-    category: 'commercial',
+    category: 'residential',
     capacity: '15 kW',
     image: '/projects/project_02_gopal_lal_mahawar_plant_photo.jpg',
     location: 'Jaipur, Rajasthan',
-    description: 'On-grid rooftop solar system for commercial facility ensuring round-the-clock clean electricity generation.',
+    description: 'On-grid rooftop solar system for home ensuring round-the-clock clean electricity generation.',
     isFeatured: true
   },
   {
@@ -94,13 +94,13 @@ export const ALL_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-8',
-    name: 'Sunil Israni Commercial Solar Plant',
+    name: 'Sunil Israni Rooftop Solar Plant',
     client: 'Sunil Israni',
-    category: 'commercial',
+    category: 'residential',
     capacity: '20 kW',
     image: '/projects/project_28_sunil_israni_plant_photo.jpg',
     location: 'Jaipur, Rajasthan',
-    description: 'Custom engineered commercial rooftop array with elevated structural height to maximize shade-free solar exposure.'
+    description: 'Custom engineered residential rooftop array with elevated structural height to maximize shade-free solar exposure.'
   },
   {
     id: 'proj-9',
@@ -144,13 +144,13 @@ export const ALL_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-13',
-    name: 'Commercial Solar Facility - Plant 05',
-    client: 'TNS Industrial Partner',
-    category: 'commercial',
+    name: 'Residential Solar Plant 05',
+    client: 'TNS Homeowner',
+    category: 'residential',
     capacity: '40 kW',
     image: '/projects/project_05_plaknt_photo.jpg',
     location: 'Rajasthan',
-    description: 'Industrial warehouse rooftop solar array lowering peak tariff demand charges.'
+    description: 'High-capacity household rooftop solar array lowering monthly electricity bills.'
   },
   {
     id: 'proj-14',
@@ -194,13 +194,13 @@ export const ALL_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-18',
-    name: 'Commercial Plant 11',
-    client: 'TNS Commercial Client',
-    category: 'commercial',
+    name: 'Residential Solar Plant 11',
+    client: 'TNS Homeowner',
+    category: 'residential',
     capacity: '35 kW',
     image: '/projects/project_11_plant_photdo.jpg',
     location: 'Rajasthan',
-    description: 'Large commercial rooftop solar system optimizing idle roof space for green energy generation.'
+    description: 'Large residential rooftop solar system optimizing idle roof space for clean home energy generation.'
   },
   {
     id: 'proj-19',
@@ -225,12 +225,12 @@ export const ALL_PROJECTS: ProjectItem[] = [
   {
     id: 'proj-21',
     name: 'Solar Plant 17',
-    client: 'Commercial Facility',
-    category: 'commercial',
+    client: 'Residential Client',
+    category: 'residential',
     capacity: '18 kW',
     image: '/projects/project_17_plant_photo4.jpg',
     location: 'Jaipur, Rajasthan',
-    description: 'Commercial building rooftop power plant designed for heavy daytime air-conditioning loads.'
+    description: 'Residential rooftop power plant designed for heavy daytime home air-conditioning loads.'
   },
   {
     id: 'proj-22',
@@ -254,13 +254,13 @@ export const ALL_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-24',
-    name: 'Commercial Plant 20',
-    client: 'Industrial Partner',
-    category: 'commercial',
+    name: 'Residential Solar Plant 20',
+    client: 'TNS Homeowner',
+    category: 'residential',
     capacity: '45 kW',
     image: '/projects/project_20_plant_phrroto.jpg',
     location: 'Rajasthan',
-    description: 'High-output commercial rooftop solar array lowering corporate carbon footprint.'
+    description: 'High-output residential rooftop solar array lowering household electricity bills and carbon footprint.'
   },
   {
     id: 'proj-25',
@@ -295,12 +295,12 @@ export const ALL_PROJECTS: ProjectItem[] = [
   {
     id: 'proj-28',
     name: 'Solar System 24',
-    client: 'Commercial Complex',
-    category: 'commercial',
+    client: 'Residential Client',
+    category: 'residential',
     capacity: '12 kW',
     image: '/projects/project_24_plgant_photo.jpg',
     location: 'Jaipur, Rajasthan',
-    description: 'Commercial rooftop system engineered for commercial complex building operations.'
+    description: 'Residential rooftop system engineered for continuous household energy needs.'
   },
   {
     id: 'proj-29',
@@ -319,7 +319,7 @@ interface OurProjectsProps {
 }
 
 export function OurProjects({ featuredOnly = false }: OurProjectsProps) {
-  const [filter, setFilter] = useState<'all' | 'commercial' | 'residential'>('all');
+  const [filter, setFilter] = useState<'all' | 'residential'>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const navigate = useNavigate();
@@ -361,7 +361,7 @@ export function OurProjects({ featuredOnly = false }: OurProjectsProps) {
             </h2>
             <div className="h-1 w-16 bg-gradient-to-r from-yellow-500 to-amber-400 mx-auto rounded-full" />
             <p className="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-              Explore our verified rooftop solar installations across Rajasthan, powering homes, commercial complexes, and industrial sites.
+              Explore our verified residential rooftop solar installations across Rajasthan, powering homes and households with clean, reliable energy.
             </p>
           </div>
         </ScrollReveal>
@@ -417,12 +417,8 @@ export function OurProjects({ featuredOnly = false }: OurProjectsProps) {
 
                   {/* Badges Overlay */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                    <span className={`text-[10px] font-extrabold uppercase px-3 py-1 rounded-full backdrop-blur-md border shadow-md ${
-                      project.category === 'commercial' 
-                        ? 'bg-amber-500/20 border-amber-500/40 text-amber-300' 
-                        : 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300'
-                    }`}>
-                      {project.category === 'commercial' ? 'Commercial & Industrial' : 'PM Surya Ghar Residential'}
+                    <span className="text-[10px] font-extrabold uppercase px-3 py-1 rounded-full backdrop-blur-md border shadow-md bg-cyan-500/20 border-cyan-500/40 text-cyan-300">
+                      PM Surya Ghar Residential
                     </span>
                     <span className="bg-slate-950/80 border border-slate-800 text-[10px] font-black text-yellow-400 px-2.5 py-1 rounded-full backdrop-blur-md">
                       {project.capacity}
@@ -516,7 +512,7 @@ export function OurProjects({ featuredOnly = false }: OurProjectsProps) {
 
               <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between">
                 <span className="px-3.5 py-1 rounded-full bg-slate-950/90 border border-yellow-500/40 text-yellow-400 font-extrabold text-xs tracking-wide uppercase backdrop-blur-md">
-                  {selectedProject.category === 'commercial' ? 'Commercial & Industrial' : 'Residential PM Surya Ghar'}
+                  Residential PM Surya Ghar
                 </span>
                 <span className="px-3 py-1 rounded-full bg-yellow-500 text-slate-950 font-black text-xs shadow-md">
                   Capacity: {selectedProject.capacity}

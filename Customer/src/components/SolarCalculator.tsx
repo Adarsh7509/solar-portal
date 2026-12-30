@@ -13,22 +13,22 @@ const STATES = [
 
 export function SolarCalculator() {
   // Input states
-  const [propertyType, setPropertyType] = useState<'residential' | 'commercial' | 'industrial'>('residential');
-  const [state, setState] = useState('Uttar Pradesh');
+  const [propertyType, setPropertyType] = useState<'residential' | 'villa' | 'farmhouse'>('residential');
+  const [state, setState] = useState('Rajasthan');
   const [inputMode, setInputMode] = useState<'bill' | 'units'>('bill');
   const [billValue, setBillValue] = useState(4000);
   const [unitsValue, setUnitsValue] = useState(500);
   const [roofArea, setRoofArea] = useState(300);
   const [tariff, setTariff] = useState(7.0);
 
-  // Set default tariffs based on property type
+  // Set default tariffs based on household property type
   useEffect(() => {
     if (propertyType === 'residential') {
       setTariff(7.0);
-    } else if (propertyType === 'commercial') {
-      setTariff(8.5);
+    } else if (propertyType === 'villa') {
+      setTariff(7.5);
     } else {
-      setTariff(9.5);
+      setTariff(7.0);
     }
   }, [propertyType]);
 
@@ -57,23 +57,20 @@ export function SolarCalculator() {
   const panelsCount = Math.ceil((finalCapacity * 1000) / 450);
 
   // 3. System Setup Cost (INR)
-  // Commercial/Industrial has slightly cheaper per kW rates due to scale.
+  // Higher-capacity home/villa/farmhouse setups have slightly lower per-kW rates due to scale.
   let costPerKw = 55000;
-  if (propertyType === 'commercial') costPerKw = 48000;
-  if (propertyType === 'industrial') costPerKw = 45000;
+  if (propertyType === 'villa') costPerKw = 52000;
+  if (propertyType === 'farmhouse') costPerKw = 50000;
   const estimatedCost = Math.round(finalCapacity * costPerKw);
 
-  // 4. PM Surya Ghar Subsidy
-  // Only applicable to residential roofs
+  // 4. PM Surya Ghar Subsidy (applicable to household residential roofs)
   let subsidy = 0;
-  if (propertyType === 'residential') {
-    if (finalCapacity >= 3) {
-      subsidy = 78000;
-    } else if (finalCapacity >= 2) {
-      subsidy = 60000;
-    } else {
-      subsidy = Math.round(finalCapacity * 30000);
-    }
+  if (finalCapacity >= 3) {
+    subsidy = 78000;
+  } else if (finalCapacity >= 2) {
+    subsidy = 60000;
+  } else {
+    subsidy = Math.round(finalCapacity * 30000);
   }
 
   // 5. Net Cost
@@ -103,17 +100,21 @@ export function SolarCalculator() {
       
       {/* Property Type Tabs */}
       <div className="flex bg-slate-950/80 p-1.5 rounded-2xl border border-slate-900 mb-6">
-        {(['residential', 'commercial', 'industrial'] as const).map((type) => (
+        {([
+          { id: 'residential', label: 'Home / Residential' },
+          { id: 'villa', label: 'Large Home / Villa' },
+          { id: 'farmhouse', label: 'Farmhouse' },
+        ] as const).map((type) => (
           <button
-            key={type}
-            onClick={() => setPropertyType(type)}
-            className={`flex-1 py-3 text-xs font-bold rounded-xl capitalize transition-all duration-300 cursor-pointer ${
-              propertyType === type
+            key={type.id}
+            onClick={() => setPropertyType(type.id)}
+            className={`flex-1 py-3 text-xs font-bold rounded-xl transition-all duration-300 cursor-pointer ${
+              propertyType === type.id
                 ? 'bg-yellow-500 text-slate-950 shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            {type}
+            {type.label}
           </button>
         ))}
       </div>
@@ -279,14 +280,12 @@ export function SolarCalculator() {
               <span className="text-slate-400 font-medium">Estimated Project Cost</span>
               <span className="text-white font-semibold font-mono">₹{estimatedCost.toLocaleString('en-IN')}</span>
             </div>
-            {propertyType === 'residential' && (
-              <div className="flex justify-between items-center text-xs text-emerald-400">
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Landmark className="h-3.5 w-3.5" /> PM Surya Ghar Subsidy
-                </span>
-                <span className="font-semibold font-mono">- ₹{subsidy.toLocaleString('en-IN')}</span>
-              </div>
-            )}
+            <div className="flex justify-between items-center text-xs text-emerald-400">
+              <span className="flex items-center gap-1.5 font-medium">
+                <Landmark className="h-3.5 w-3.5" /> PM Surya Ghar Subsidy
+              </span>
+              <span className="font-semibold font-mono">- ₹{subsidy.toLocaleString('en-IN')}</span>
+            </div>
             <div className="border-t border-slate-900 pt-2.5 flex justify-between items-center font-bold text-sm">
               <span className="text-slate-300">Estimated Net Investment</span>
               <span className="text-yellow-500 font-mono text-base">₹{netCost.toLocaleString('en-IN')}</span>

@@ -24,7 +24,7 @@ export function CustomerLeadForm() {
     if (numericBill < 1500) return '1 kW - 2 kW System';
     if (numericBill < 4000) return '3 kW - 5 kW System';
     if (numericBill < 8000) return '5 kW - 8 kW System';
-    return '10+ kW Commercial / Industrial Setup';
+    return '10+ kW High-Capacity Home Setup';
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

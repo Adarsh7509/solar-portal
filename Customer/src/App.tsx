@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Routes, Route, Link, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { OurProjects } from './components/OurProjects';
 import { RequestSurveyForm } from './components/RequestSurveyForm';
+import { HeroConsultationForm } from './components/HeroConsultationForm';
 import { ScrollReveal } from './components/ScrollReveal';
 import tnsLogoImg from './tns_logo.png';
 import { 
@@ -40,11 +41,11 @@ const SLIDES = [
     tagline: "Reduce Bills to Zero"
   },
   {
-    title: "Solar Systems for Offices & Factories",
-    description: "Lower your carbon footprint and get stable, cheaper electricity rates for your business.",
+    title: "Clean Power for Every Home",
+    description: "Reliable, high-efficiency rooftop solar systems tailored for homes, villas, and farmhouses with a 25-year performance warranty.",
     image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1600&auto=format&fit=crop&q=80",
-    badge: "Business Solar Setup",
-    tagline: "Commercial Energy Security"
+    badge: "Household Rooftop Solar",
+    tagline: "Energy Freedom for Families"
   }
 ];
 
@@ -157,8 +158,8 @@ function App() {
       title = "About TNS Solar Energy | Premier Solar EPC Company in Rajasthan";
       metaDescription = "Learn about TNS Solar Energy, Rajasthan's trusted solar installation provider guided by visionary engineering leadership, delivering high-performance rooftop solar arrays.";
     } else if (location.pathname === '/projects') {
-      title = "Our Installed Solar Projects | Commercial & Residential Solar Jaipur";
-      metaDescription = "Browse 29+ verified rooftop solar installations across Jaipur & Rajasthan. High-efficiency commercial solar plants and residential PM Surya Ghar solar systems.";
+      title = "Our Installed Solar Projects | Residential Rooftop Solar Jaipur";
+      metaDescription = "Browse 29+ verified residential rooftop solar installations across Jaipur & Rajasthan. High-efficiency home solar systems under PM Surya Ghar Muft Bijli Yojana.";
     } else if (location.pathname === '/request-survey') {
       title = "Book Free On-Call Solar Consultation | TNS Solar Energy";
       metaDescription = "Book an on-call solar consultation & cost estimate in Jaipur, Rajasthan. Claim up to ₹78,000 PM Surya Ghar government subsidy with hassle-free net-metering setup.";
@@ -495,8 +496,8 @@ function App() {
               </div>
               <ul className="space-y-2.5 text-sm text-slate-400 pl-13">
                 <li><button onClick={() => handleNavClick('#solutions')} className="hover:text-yellow-500 transition-colors flex items-center gap-1 bg-transparent border-none text-sm text-slate-400 cursor-pointer">Residential Solar Roof <ChevronRight className="h-3 w-3" /></button></li>
-                <li><button onClick={() => handleNavClick('#solutions')} className="hover:text-yellow-500 transition-colors flex items-center gap-1 bg-transparent border-none text-sm text-slate-400 cursor-pointer">Commercial & Industrial <ChevronRight className="h-3 w-3" /></button></li>
-                <li><button onClick={() => handleNavClick('#solutions')} className="hover:text-yellow-500 transition-colors flex items-center gap-1 bg-transparent border-none text-sm text-slate-400 cursor-pointer">Institutional Solar <ChevronRight className="h-3 w-3" /></button></li>
+                <li><button onClick={() => handleNavClick('#solutions')} className="hover:text-yellow-500 transition-colors flex items-center gap-1 bg-transparent border-none text-sm text-slate-400 cursor-pointer">Large Home & Villa Solar <ChevronRight className="h-3 w-3" /></button></li>
+                <li><button onClick={() => handleNavClick('#solutions')} className="hover:text-yellow-500 transition-colors flex items-center gap-1 bg-transparent border-none text-sm text-slate-400 cursor-pointer">Farmhouse & Rural Solar <ChevronRight className="h-3 w-3" /></button></li>
                 <li><button onClick={() => handleNavClick('#solutions')} className="hover:text-yellow-500 transition-colors flex items-center gap-1 bg-transparent border-none text-sm text-slate-400 cursor-pointer">Solar Financing Options <ChevronRight className="h-3 w-3" /></button></li>
               </ul>
             </div>
@@ -545,8 +546,8 @@ function App() {
                  </div>
               </div>
               <ul className="space-y-2.5 text-sm text-slate-400 pl-13">
-                <li><Link to="/projects" onClick={() => setIsMenuOpen(false)} className="hover:text-yellow-500 transition-colors flex items-center gap-1">All Commercial & Residential Projects <ChevronRight className="h-3 w-3" /></Link></li>
-                <li><Link to="/projects" onClick={() => setIsMenuOpen(false)} className="hover:text-yellow-500 transition-colors flex items-center gap-1">Utility Scale EPC Solutions <ChevronRight className="h-3 w-3" /></Link></li>
+                <li><Link to="/projects" onClick={() => setIsMenuOpen(false)} className="hover:text-yellow-500 transition-colors flex items-center gap-1">All Installed Home Projects <ChevronRight className="h-3 w-3" /></Link></li>
+                <li><Link to="/projects" onClick={() => setIsMenuOpen(false)} className="hover:text-yellow-500 transition-colors flex items-center gap-1">PM Surya Ghar Subsidy Projects <ChevronRight className="h-3 w-3" /></Link></li>
                 <li><Link to="/projects" onClick={() => setIsMenuOpen(false)} className="hover:text-yellow-500 transition-colors flex items-center gap-1">Rooftop Project Portfolios <ChevronRight className="h-3 w-3" /></Link></li>
               </ul>
             </div>
@@ -601,65 +602,97 @@ function Home({ handleNavClick }: HomeProps) {
 
   return (
     <>
-      {/* Hero Section Carousel */}
-      <section className="relative w-full h-[650px] overflow-hidden border-b border-slate-900 hero-section">
+      {/* Hero Section with Instant Consultation Form */}
+      <section className="relative w-full min-h-[650px] overflow-hidden border-b border-slate-900 hero-section flex items-center">
+        {/* Background Slides */}
         {SLIDES.map((slide, index) => (
           <div
             key={index}
             className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-              index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
+              index === currentSlide ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
-            {/* Background Image */}
-            <div className="absolute inset-0 bg-black/65 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/75 z-10" />
             <img
               src={slide.image}
               alt={slide.title}
               className="w-full h-full object-cover transform scale-105 transition-transform duration-[6000ms] ease-out"
             />
-            
-            {/* Content Overlay */}
-            <div className="absolute inset-0 z-20 flex items-center px-6 md:px-12 max-w-7xl mx-auto">
-              <div className="max-w-3xl space-y-6 text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-yellow-500/10 border border-yellow-500/30 rounded-full text-yellow-400 text-xs font-bold uppercase tracking-wider">
-                  <Sparkles className="h-3.5 w-3.5 animate-pulse" /> {slide.badge}
-                </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight">
-                  {slide.tagline} <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-500">
-                    {slide.title}
-                  </span>
-                </h1>
-                <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl">
-                  {slide.description}
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <Link
-                    to="/request-survey"
-                    className="px-4.5 py-2.5 text-xs font-bold rounded-xl transition duration-200 shadow-md shadow-yellow-500/20 glitter-border-btn-yellow"
-                  >
-                    Request Free Survey
-                  </Link>
-                  <button
-                    onClick={() => handleNavClick('#solutions')}
-                    className="px-4.5 py-2.5 text-xs font-bold rounded-xl transition duration-200 cursor-pointer glitter-border-btn"
-                  >
-                    Explore Solutions
-                  </button>
-                </div>
-              </div>
-            </div>
           </div>
         ))}
 
+        {/* Fixed Foreground Content + Instant Lead Form */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-10 py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Side: Headline & Trust Badges */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-yellow-500/15 border border-yellow-500/35 rounded-full text-yellow-400 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
+                <Sparkles className="h-3.5 w-3.5 animate-pulse" /> {SLIDES[currentSlide].badge}
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black text-white leading-[1.1] tracking-tight">
+                {SLIDES[currentSlide].tagline} <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-500">
+                  {SLIDES[currentSlide].title}
+                </span>
+              </h1>
+
+              <p className="text-slate-200 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                {SLIDES[currentSlide].description}
+              </p>
+
+              {/* Compact Trust Pill Grid */}
+              <div className="flex flex-wrap gap-2.5 max-w-xl pt-1">
+                <div className="hero-trust-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/15 backdrop-blur-md text-xs font-semibold text-white">
+                  <Landmark className="h-3.5 w-3.5 text-yellow-400 shrink-0" />
+                  <span>Up to ₹78,000 Govt Subsidy</span>
+                </div>
+                <div className="hero-trust-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/15 backdrop-blur-md text-xs font-semibold text-white">
+                  <Shield className="h-3.5 w-3.5 text-yellow-400 shrink-0" />
+                  <span>25-Yr Performance Warranty</span>
+                </div>
+                <div className="hero-trust-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/15 backdrop-blur-md text-xs font-semibold text-white">
+                  <Sun className="h-3.5 w-3.5 text-yellow-400 shrink-0" />
+                  <span>90%+ Electricity Bill Savings</span>
+                </div>
+                <div className="hero-trust-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/15 backdrop-blur-md text-xs font-semibold text-white">
+                  <Award className="h-3.5 w-3.5 text-yellow-400 shrink-0" />
+                  <span>29+ Verified Local Installs</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <button
+                  onClick={() => handleNavClick('#solutions')}
+                  className="px-4.5 py-2.5 text-xs font-bold rounded-xl transition duration-200 cursor-pointer glitter-border-btn"
+                >
+                  Explore Solutions
+                </button>
+                <Link
+                  to="/projects"
+                  className="px-4.5 py-2.5 text-xs font-bold rounded-xl transition duration-200 shadow-md shadow-yellow-500/20 glitter-border-btn-yellow"
+                >
+                  View Our Projects
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Side: Always-Visible Free Consultation Form */}
+            <div className="lg:col-span-5 w-full">
+              <HeroConsultationForm />
+            </div>
+          </div>
+        </div>
+
         {/* Carousel Indicators */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2.5">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 lg:left-10 lg:translate-x-0 z-20 flex gap-2.5">
           {SLIDES.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                index === currentSlide ? 'w-8 bg-yellow-500' : 'w-2.5 bg-slate-600 hover:bg-slate-500'
+              aria-label={`Show slide ${index + 1}`}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                index === currentSlide ? 'w-8 bg-yellow-500' : 'w-2.5 bg-slate-500/80 hover:bg-slate-400'
               }`}
             />
           ))}
@@ -745,7 +778,7 @@ function Home({ handleNavClick }: HomeProps) {
               <span className="text-xs font-semibold text-yellow-500 uppercase tracking-wider">Explore Solutions</span>
               <h2 className="text-3xl md:text-4xl font-black text-white">Solar Solutions for Every Need</h2>
               <p className="text-slate-400 text-sm">
-                We engineer custom arrays for home roofs, commercial offices, rural farmlands, and utility grids.
+                We engineer custom solar arrays for homes, villas, and rural farmhouses across Rajasthan.
               </p>
             </div>
           </ScrollReveal>
@@ -1147,7 +1180,7 @@ function LeadershipSection() {
           <div className="w-16 h-0.5 mx-auto bg-gradient-to-r from-transparent via-yellow-500/60 to-transparent rounded-full" />
 
           <p className="text-slate-400 text-xs sm:text-sm font-normal max-w-lg mx-auto leading-relaxed">
-            Meet the visionary leadership team behind TNS Solar Energy, dedicated to powering homes and businesses with clean, reliable solar energy.
+            Meet the visionary leadership team behind TNS Solar Energy, dedicated to powering homes and families with clean, reliable solar energy.
           </p>
         </div>
       </ScrollReveal>
@@ -1257,7 +1290,7 @@ function AboutPage() {
           WHO WE ARE
         </h1>
         <p className="text-slate-400 text-sm max-w-xl mx-auto">
-          We help families and businesses switch to solar energy. Our team makes it simple to save money and protect the planet.
+          We help families and homeowners switch to solar energy. Our team makes it simple to save money and protect the planet.
         </p>
       </div>
 
@@ -1271,7 +1304,7 @@ function AboutPage() {
               TNS was started with a simple idea: solar power should be easy and cheap for everyone. We began as a small team of engineers who wanted to change how people use energy.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Over the years, we have grown into a trusted solar helper. We have installed solar panels on hundreds of roofs, helping local homes and big factories run on clean energy.
+              Over the years, we have grown into a trusted solar helper. We have installed solar panels on hundreds of roofs, helping local homes and households across Rajasthan run on clean energy.
             </p>
           </div>
         </ScrollReveal>
@@ -1356,8 +1389,8 @@ function AboutPage() {
           <ScrollReveal direction="left" delay={200}>
             <div className="relative">
               <div className="absolute -left-[31px] top-1.5 h-4 w-4 rounded-full bg-emerald-400 border-4 border-slate-950" />
-              <h3 className="text-lg font-bold text-white">2022 - Large Scale Solar Setup</h3>
-              <p className="text-slate-400 text-xs mt-1">Began building large commercial setups and factory roofs to support business operations.</p>
+              <h3 className="text-lg font-bold text-white">2022 - High-Capacity Home Systems</h3>
+              <p className="text-slate-400 text-xs mt-1">Expanded into high-capacity rooftop setups for large homes, villas, and farmhouses.</p>
             </div>
           </ScrollReveal>
           <ScrollReveal direction="left" delay={300}>
@@ -1492,7 +1525,7 @@ function ReviewsSection() {
               What Our Customers Say
             </h2>
             <p className="text-slate-400">
-              Real feedback from homeowners and businesses who switched to TNS Solar Energy.
+              Real feedback from homeowners and families who switched to TNS Solar Energy.
             </p>
           </div>
           <Link 
