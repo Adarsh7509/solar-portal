@@ -15,16 +15,22 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust Render / reverse proxy X-Forwarded-For header so express-rate-limit works cleanly
+app.set('trust proxy', 1);
+
 // Security Middlewares
 app.use(helmet());
 
-// CORS configuration - support both development and production origins
-const cleanOrigin = (url?: string) => url ? url.replace(/\/$/, '') : '';
+// CORS configuration - support both development, Vercel preview, and production origins
+const cleanOrigin = (url?: string) => (url ? url.trim().replace(/\/$/, '').toLowerCase() : '');
 
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:5174',
+  'http://localhost:5175',
   'http://localhost:3000',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:5174',
   'https://tnssolarenergy.com',
   'https://www.tnssolarenergy.com',
   'https://solar-portal-three.vercel.app',
@@ -32,20 +38,31 @@ const allowedOrigins = [
   cleanOrigin(process.env.ADMIN_PANEL_URL),
 ].filter(Boolean) as string[];
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      const normalizedOrigin = origin ? origin.replace(/\/$/, '') : '';
-      if (!origin || allowedOrigins.includes(normalizedOrigin) || process.env.NODE_ENV === 'development') {
-        callback(null, true);
-      } else {
-        logger.warn(`CORS blocked origin: ${origin}. Allowed origins: ${allowedOrigins.join(', ')}`);
-        callback(new Error('Not allowed by CORS'));
-      }
-    },
-    credentials: true,
-  })
-);
+const isVercelPreviewOrigin = (origin: string) =>
+  /^https:\/\/solar-portal[a-z0-9-]*\.vercel\.app$/i.test(origin);
+
+const corsOptions: cors.CorsOptions = {
+  origin: (origin, callback) => {
+    const normalizedOrigin = cleanOrigin(origin);
+    if (
+      !origin ||
+      allowedOrigins.includes(normalizedOrigin) ||
+      isVercelPreviewOrigin(normalizedOrigin) ||
+      process.env.NODE_ENV === 'development'
+    ) {
+      callback(null, true);
+    } else {
+      logger.warn(`CORS blocked origin: ${origin}. Allowed origins: ${allowedOrigins.join(', ')}`);
+      callback(new Error(`Not allowed by CORS: ${origin}`));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(compression());
 app.use(express.json({ limit: '10mb' }));

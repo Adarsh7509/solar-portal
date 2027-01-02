@@ -34,4 +34,17 @@ export function isSmtpConfigured(): boolean {
   );
 }
 
+export function isResendConfigured(): boolean {
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  const placeholderKeys = new Set([
+    're_your_api_secret_key',
+    're_xxxxxxxxx',
+  ]);
+  return Boolean(
+    apiKey &&
+      apiKey.startsWith('re_') &&
+      !placeholderKeys.has(apiKey)
+  );
+}
+
 export const transporter = nodemailer.createTransport(mailConfig);

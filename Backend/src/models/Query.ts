@@ -8,20 +8,20 @@ export enum QueryStatus {
 }
 
 export class QueryModel extends Model {
-  public id!: string;
-  public name!: string;
-  public email!: string | null;
-  public phone!: string;
-  public address!: string;
-  public city!: string;
-  public monthlyElectricityBill!: number;
-  public solarCapacityInterested!: string | null;
-  public message!: string | null;
-  public status!: QueryStatus;
-  public assignedAdminId!: string | null;
-  public adminNotes!: string | null;
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare id: string;
+  declare name: string;
+  declare email: string | null;
+  declare phone: string;
+  declare address: string;
+  declare city: string;
+  declare monthlyElectricityBill: number;
+  declare solarCapacityInterested: string | null;
+  declare message: string | null;
+  declare status: QueryStatus;
+  declare assignedAdminId: string | null;
+  declare adminNotes: string | null;
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 }
 
 export function initQueryModel(sequelize: Sequelize) {

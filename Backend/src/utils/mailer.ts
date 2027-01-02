@@ -1,5 +1,5 @@
 import logger from './logger';
-import { transporter, isSmtpConfigured } from '../config/mail';
+import { transporter, isSmtpConfigured, isResendConfigured } from '../config/mail';
 
 export interface QueryMailPayload {
   type?: 'enquiry' | 'service' | 'feedback';
@@ -369,9 +369,48 @@ export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean
     `;
   }
 
+  const sendViaResend = async (mail: {
+    to: string;
+    replyTo?: string;
+    subject: string;
+    html: string;
+    attachments?: typeof attachments;
+  }) => {
+    const apiKey = (process.env.RESEND_API_KEY || '').trim();
+    const response = await globalThis.fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        from: mailFrom,
+        to: mail.to.split(',').map((addr) => addr.trim()).filter(Boolean),
+        ...(mail.replyTo && { reply_to: mail.replyTo }),
+        subject: mail.subject,
+        html: mail.html,
+        ...(mail.attachments && mail.attachments.length > 0 && {
+          attachments: mail.attachments.map((att) => ({
+            filename: att.filename,
+            content: att.content,
+            ...(att.contentType && { content_type: att.contentType }),
+          })),
+        }),
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Resend API error (HTTP ${response.status}): ${errorText}`);
+    }
+  };
+
   try {
-    if (!isSmtpConfigured()) {
-      logger.info('SMTP credentials are not configured or placeholder. Logging email instead:');
+    const useResend = isResendConfigured();
+    const useSmtp = !useResend && isSmtpConfigured();
+
+    if (!useResend && !useSmtp) {
+      logger.info('Email transport is not configured (no RESEND_API_KEY or SMTP). Logging email instead:');
       logger.info(`TO (Admin): ${mailTo}`);
       logger.info(`FROM: ${mailFrom}`);
       logger.info(`SUBJECT: ${subjectAdmin}`);
@@ -384,36 +423,57 @@ export async function sendQueryEmail(payload: QueryMailPayload): Promise<boolean
       return true;
     }
 
-    // 1. Send Admin Notification Email via SMTP (Nodemailer)
-    await transporter.sendMail({
-      from: mailFrom,
-      to: mailTo,
-      ...(payload.email && { replyTo: payload.email }),
-      subject: subjectAdmin,
-      html: adminHtmlContent,
-      ...(attachments.length > 0 && { attachments }),
-    });
-    logger.info(`Notification email successfully sent to client: ${mailTo}`);
+    const transportLabel = useResend ? 'Resend HTTP API' : 'SMTP';
+
+    // 1. Send Admin Notification Email
+    if (useResend) {
+      await sendViaResend({
+        to: mailTo,
+        ...(payload.email && { replyTo: payload.email }),
+        subject: subjectAdmin,
+        html: adminHtmlContent,
+        attachments,
+      });
+    } else {
+      await transporter.sendMail({
+        from: mailFrom,
+        to: mailTo,
+        ...(payload.email && { replyTo: payload.email }),
+        subject: subjectAdmin,
+        html: adminHtmlContent,
+        ...(attachments.length > 0 && { attachments }),
+      });
+    }
+    logger.info(`Notification email successfully sent to client (${transportLabel}): ${mailTo}`);
 
     // 2. Send Automated Confirmation Email to Customer (if email is provided)
     if (payload.email) {
       try {
-        await transporter.sendMail({
-          from: mailFrom,
-          to: payload.email,
-          replyTo: mailTo,
-          subject: subjectCustomer,
-          html: customerHtmlContent,
-        });
-        logger.info(`Confirmation email successfully sent to customer: ${payload.email}`);
+        if (useResend) {
+          await sendViaResend({
+            to: payload.email,
+            replyTo: mailTo,
+            subject: subjectCustomer,
+            html: customerHtmlContent,
+          });
+        } else {
+          await transporter.sendMail({
+            from: mailFrom,
+            to: payload.email,
+            replyTo: mailTo,
+            subject: subjectCustomer,
+            html: customerHtmlContent,
+          });
+        }
+        logger.info(`Confirmation email successfully sent to customer (${transportLabel}): ${payload.email}`);
       } catch (customerErr: any) {
-        logger.error(`SMTP (Customer Confirmation) failed: ${customerErr.message}`);
+        logger.error(`${transportLabel} (Customer Confirmation) failed: ${customerErr.message}`);
       }
     }
 
     return true;
   } catch (err: any) {
-    logger.error('Error sending query email via SMTP', { error: err.message });
+    logger.error('Error sending query email', { error: err.message });
     return false;
   }
 }
